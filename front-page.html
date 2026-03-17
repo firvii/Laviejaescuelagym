@@ -1,0 +1,933 @@
+<style>
+    /* RESET Y BASES */
+    html, body { margin: 0 !important; padding: 0 !important; overflow-x: hidden; background-color: #000; }
+    .wp-site-blocks { margin-top: 0 !important; padding-top: 0 !important; }
+    html { scroll-behavior: smooth; }
+
+    /* TIPOGRAFÍA MILITAR (IMPACT) */
+    .fuente-militar, .logo-text, .nav-item, .sub-item, 
+    footer h1, footer h2, footer h3, footer h4, footer h5, footer h6 {
+        font-family: 'Impact', 'Arial Black', sans-serif !important;
+        text-transform: uppercase !important;
+        letter-spacing: 1px !important;
+    }
+
+    /* LOGO (HEADER) */
+    .logo-link {
+        text-decoration: none !important;
+        display: flex;
+        align-items: center;
+        z-index: 50; 
+        position: relative;
+    }
+
+    /* MENÚ HEADER (PC) */
+    .menu-container { display: flex; gap: 20px; align-items: center; }
+    #menu-toggle, .hamburger { display: none; } 
+
+    .nav-item {
+        font-size: 1.2rem !important;
+        color: #ffffff !important;
+        text-decoration: none !important;
+        padding: 10px 15px !important;
+        transition: color 0.2s ease !important;
+        cursor: pointer;
+        user-select: none;
+    }
+    .nav-item:hover {
+        color: #ff0000 !important;
+        text-shadow: 0 0 10px rgba(255, 0, 0, 0.8) !important;
+    }
+
+    /* DESPLEGABLE (TIENDA) */
+    .dropdown { position: relative; display: inline-block; cursor: pointer; }
+    .dropdown-content {
+        display: none; position: absolute; background-color: #000000; min-width: 160px;
+        box-shadow: 0px 8px 16px 0px rgba(255,0,0,0.2); z-index: 9999; top: 100%; left: 0;
+        border-top: 2px solid #ff0000;
+    }
+    .dropdown:hover .dropdown-content, .dropdown.open .dropdown-content { display: block; }
+    .sub-item {
+        color: white !important; padding: 12px 20px; text-decoration: none; display: block;
+        font-size: 1rem !important; text-align: left;
+    }
+    .sub-item:hover { background-color: #1a1a1a; color: #ff0000 !important; }
+    .arrow { display: inline-block; transition: transform 0.3s; }
+    .dropdown.open .arrow { transform: rotate(180deg); }
+
+    /* FOOTER */
+    footer h4 {
+        color: #ff0000 !important; text-align: center !important; font-family: 'Impact', sans-serif !important;
+        text-transform: uppercase !important; letter-spacing: 1px !important; margin-bottom: 15px !important;
+    }
+    .sponsor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 30%; }
+    .sponsor-box {
+        background-color: transparent !important; border: none !important; height: auto; 
+        min-height: 80px; display: flex; align-items: center; justify-content: center;
+    }
+    .sponsor-box img { width: 100%; height: auto; max-height: 100px; object-fit: contain; }
+
+    /* ESTILOS ACORDEÓN HORIZONTAL (PC) */
+    .activities-container { display: flex; width: 100%; height: 600px; overflow: hidden; background-color: #000; }
+    .activity-panel {
+        position: relative; flex: 1; background-size: cover; background-position: center;
+        background-repeat: no-repeat; transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1); 
+        cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end;
+        padding: 40px; overflow: hidden; border-right: 1px solid rgba(0,0,0,0.5);
+    }
+    .activity-video-bg {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;
+        z-index: 0; filter: grayscale(100%) brightness(0.6); transition: filter 0.5s;
+    }
+    .activity-overlay {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.4); z-index: 1; transition: background 0.3s;
+    }
+    .activity-panel:hover { flex: 4; }
+    .activity-panel:hover .activity-video-bg { filter: grayscale(0%) brightness(0.9); }
+    .activity-panel:hover .activity-overlay { background: rgba(0, 0, 0, 0.1); }
+    .activity-content { position: relative; z-index: 2; color: white; width: 100%; }
+    .activity-title {
+        font-family: 'Impact', 'Arial Black', sans-serif; text-transform: uppercase;
+        font-size: 3rem; line-height: 1; margin: 0; text-shadow: 2px 2px 4px #000; transition: color 0.3s;
+    }
+    .activity-desc {
+        font-size: 1.1rem; margin-top: 20px; max-width: 600px; opacity: 0; 
+        transform: translateY(20px); transition: all 0.4s ease 0.1s; font-family: sans-serif;
+        font-weight: bold; text-shadow: 1px 1px 2px #000;
+    }
+    .activity-panel:hover .activity-desc { opacity: 1; transform: translateY(0); }
+    .activity-panel:hover .activity-title { color: #ff0000; }
+
+    /* BLOQUE PROMO EVENTOS (SPLIT LAYOUT) */
+    .events-promo-section {
+        display: flex; width: 100%; min-height: 500px; background-color: #111;
+        border-top: 1px solid #333; border-bottom: 1px solid #333;
+    }
+    .events-promo-img { flex: 1; position: relative; overflow: hidden; }
+    .events-promo-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; filter: grayscale(100%); }
+    .events-promo-section:hover .events-promo-img img { transform: scale(1.05); filter: grayscale(0%); }
+    .events-promo-content {
+        flex: 1; display: flex; flex-direction: column; justify-content: center;
+        align-items: flex-start; padding: 60px;
+        background: repeating-linear-gradient(45deg, #111, #111 10px, #1a1a1a 10px, #1a1a1a 20px);
+    }
+    .events-promo-title {
+        font-family: 'Impact', 'Arial Black', sans-serif; font-size: 3.5rem; color: #fff; line-height: 1;
+        margin: 0 0 20px 0; text-transform: uppercase; border-left: 5px solid #ff0000; padding-left: 20px;
+    }
+    .events-promo-desc { color: #ccc; font-size: 1.1rem; line-height: 1.6; margin-bottom: 30px; max-width: 90%; }
+    .events-btn {
+        display: inline-block; padding: 15px 40px; background-color: transparent; border: 3px solid #ff0000;
+        color: #fff; font-family: 'Impact', sans-serif; font-size: 1.5rem; text-decoration: none;
+        text-transform: uppercase; transition: all 0.3s ease; letter-spacing: 1px;
+    }
+    .events-btn:hover { background-color: #ff0000; color: #000; box-shadow: 0 0 20px rgba(255, 0, 0, 0.6); }
+
+    /* BLOQUE ALQUILER + SLIDER */
+    .lve-rental-section { display: flex; width: 100%; min-height: 500px; background-color: #111; border-top: 1px solid #333; border-bottom: 1px solid #333; }
+    .lve-rental-media { flex: 1; position: relative; overflow: hidden; background: #000; min-height: 500px; }
+    .lve-rental-slider { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .lve-rental-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease, transform .6s ease, filter .6s ease; transform: scale(1.02); }
+    .lve-rental-slide.is-active { opacity: 1; transform: scale(1); }
+    .lve-rental-slide img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(100%) brightness(.75); }
+    .lve-rental-media::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.25); pointer-events: none; }
+    .lve-rental-btn {
+        position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 48px; height: 48px; border: 2px solid #ff0000;
+        background: rgba(0,0,0,.55); color: #fff; cursor: pointer; font-family: 'Impact','Arial Black',sans-serif;
+        font-size: 1.6rem; line-height: 1; display: flex; align-items: center; justify-content: center; transition: all .2s ease; user-select: none;
+    }
+    .lve-rental-btn:hover { background: #ff0000; color: #000; box-shadow: 0 0 20px rgba(255,0,0,.45); }
+    .lve-rental-btn.prev { left: 18px; } .lve-rental-btn.next { right: 18px; }
+    .lve-rental-dots { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 10px; z-index: 6; }
+    .lve-rental-dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #ff0000; background: transparent; cursor: pointer; opacity: .9; transition: transform .2s ease, background .2s ease; }
+    .lve-rental-dot.is-active { background: #ff0000; transform: scale(1.15); }
+    .lve-rental-section:hover .lve-rental-slide.is-active img { filter: grayscale(0%) brightness(.95); }
+    .lve-rental-content {
+        flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 60px;
+        background: repeating-linear-gradient(45deg, #111, #111 10px, #1a1a1a 10px, #1a1a1a 20px);
+    }
+    .lve-rental-title { font-family: 'Impact','Arial Black',sans-serif; font-size: 3.5rem; color: #fff; line-height: 1; margin: 0 0 20px 0; text-transform: uppercase; border-left: 5px solid #ff0000; padding-left: 20px; }
+    .lve-rental-desc { color: #ccc; font-size: 1.1rem; line-height: 1.6; margin: 0 0 30px 0; max-width: 90%; font-family: sans-serif; font-weight: bold; text-shadow: 1px 1px 2px #000; }
+    .lve-rental-cta { display: inline-block; padding: 15px 40px; background-color: transparent; border: 3px solid #ff0000; color: #fff; font-family: 'Impact',sans-serif; font-size: 1.5rem; text-decoration: none; text-transform: uppercase; transition: all .3s ease; letter-spacing: 1px; }
+    .lve-rental-cta:hover { background-color: #ff0000; color: #000; box-shadow: 0 0 20px rgba(255,0,0,.6); }
+
+    /* SLIDER TEMPLO INSTALACIONES */
+    .templo-slider { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+    .templo-bg-img {
+        position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: sliderAnimation 15s infinite;
+    }
+    .templo-bg-img:nth-child(1) { animation-delay: 0s; }
+    .templo-bg-img:nth-child(2) { animation-delay: 5s; }
+    .templo-bg-img:nth-child(3) { animation-delay: 10s; }
+    @keyframes sliderAnimation {
+        0% { opacity: 0; animation-timing-function: ease-in; }
+        5% { opacity: 1; animation-timing-function: ease-out; }
+        33% { opacity: 1; }
+        38% { opacity: 0; }
+        100% { opacity: 0; }
+    }
+    .templo-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); z-index: 2; }
+    .templo-content { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; }
+    .templo-title { color: #ffffff; font-family: 'Impact', 'Arial Black', sans-serif; text-transform: uppercase; font-size: 5rem; line-height: 1; margin-bottom: 20px; text-shadow: 0 0 20px rgba(0,0,0,0.8); border-bottom: 5px solid #ff0000; padding-bottom: 20px; }
+    .templo-subtitle { color: #cccccc; font-size: 1.5rem; max-width: 800px; text-transform: uppercase; letter-spacing: 2px; font-weight: bold; text-shadow: 2px 2px 4px #000; }
+
+    /* HORARIOS */
+    .schedule-title { color: #000000; font-family: 'Impact', 'Arial Black', sans-serif; text-transform: uppercase; font-size: 3.5rem; line-height: 1; text-align: center; margin-bottom: 50px; }
+    .schedule-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px; width: 100%; max-width: 1400px; margin: 0 auto; }
+    .day-col { background-color: #f4f4f4; border: 1px solid #ddd; }
+    .day-header { background-color: #000000; color: #ffffff; font-family: 'Impact', sans-serif; text-transform: uppercase; font-size: 1.5rem; text-align: center; padding: 15px 5px; }
+    .day-classes { padding: 15px; display: flex; flex-direction: column; gap: 8px; }
+    .class-item { font-family: sans-serif; font-size: 0.85rem; color: #333; border-bottom: 1px solid #e0e0e0; padding-bottom: 5px; margin-bottom: 5px; line-height: 1.3; }
+    .class-time { font-weight: bold; color: #ff0000; display: block; margin-bottom: 2px; font-size: 0.9rem; }
+    .class-name { font-weight: bold; text-transform: uppercase; display: block; }
+    .apps-container { width: 100%; max-width: 1400px; margin: 50px auto 0; text-align: center; border-top: 2px solid #f0f0f0; padding-top: 40px; }
+
+    /* SERVICIOS */
+    .services-title { color: #ffffff; font-family: 'Impact', 'Arial Black', sans-serif; text-transform: uppercase; font-size: 3.5rem; text-align: center; margin-bottom: 50px; letter-spacing: 2px; }
+    .services-title span { color: #ff0000; }
+    .lve-slider-container { width: 100%; max-width: 1200px; margin: 0 auto; position: relative; overflow: hidden; padding-bottom: 40px; }
+    .lve-slider-track { display: flex; transition: transform 0.6s ease-in-out; width: 100%; }
+    .lve-slide { min-width: 100%; box-sizing: border-box; padding: 0 20px; display: flex; align-items: center; justify-content: center; gap: 40px; }
+    .lve-slide-img { width: 50%; height: 400px; object-fit: cover; border-left: 5px solid #ff0000; filter: brightness(0.9); }
+    .lve-slide-content { width: 45%; color: white; text-align: left; }
+    .lve-service-name { font-family: 'Impact', sans-serif; font-size: 2.5rem; text-transform: uppercase; margin-bottom: 20px; color: #fff; }
+    .lve-service-desc { font-family: sans-serif; font-size: 1rem; line-height: 1.6; color: #ccc; margin-bottom: 30px; }
+    .lve-btn { display: inline-block; background-color: #ff0000; color: white; padding: 10px 25px; text-decoration: none; text-transform: uppercase; font-weight: bold; font-family: sans-serif; transition: background 0.3s; }
+    .lve-btn:hover { background-color: #cc0000; color: white; }
+    .lve-dots { display: flex; justify-content: center; gap: 15px; margin-top: 30px; }
+    .lve-dot { width: 15px; height: 15px; background-color: #333; border-radius: 50%; cursor: pointer; transition: background 0.3s; }
+    .lve-dot.active { background-color: #ff0000; transform: scale(1.2); }
+
+    /* TARIFAS */
+    .rates-title { color: #000000; font-family: 'Impact', 'Arial Black', sans-serif; text-transform: uppercase; font-size: 3.5rem; line-height: 1; text-align: center; margin-bottom: 50px; }
+    .rates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; width: 100%; max-width: 1400px; margin: 0 auto; }
+    .rate-card { border: 2px solid #000; background-color: #fff; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+    .rate-header { background-color: #000; color: #fff; padding: 20px; text-align: center; }
+    .rate-header h3 { font-family: 'Impact', sans-serif; font-size: 1.8rem; margin: 0; letter-spacing: 1px; text-transform: uppercase; }
+    .rate-header p { font-size: 0.9rem; color: #ccc; margin: 5px 0 0 0; font-family: sans-serif; }
+    .rate-body { padding: 30px 20px; flex-grow: 1; }
+    .rate-item { margin-bottom: 25px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+    .rate-item:last-child { border-bottom: none; }
+    .item-name { font-weight: bold; font-size: 1.1rem; color: #000; text-transform: uppercase; display: block; margin-bottom: 5px; }
+    .item-desc { font-size: 0.9rem; color: #555; line-height: 1.4; }
+    .item-highlight { color: #ff0000; font-weight: bold; font-size: 0.8rem; text-transform: uppercase; margin-top: 5px; display: block; }
+    .rate-action { padding: 20px; background-color: #f9f9f9; border-top: 1px solid #eee; }
+    .rate-btn { display: block; width: 100%; padding: 15px 0; background-color: #ff0000; color: white; text-align: center; text-decoration: none; font-family: 'Impact', sans-serif; font-size: 1.4rem; text-transform: uppercase; letter-spacing: 1px; transition: background 0.3s; }
+    .rate-btn:hover { background-color: #000000; color: #ffffff; }
+    .rates-footer { margin-top: 50px; text-align: center; background-color: #f4f4f4; padding: 30px; border-left: 5px solid #ff0000; max-width: 1000px; margin-left: auto; margin-right: auto; }
+
+    /* CONTACTO */
+    .contact-container { display: flex; flex-wrap: wrap; gap: 50px; max-width: 1200px; margin: 0 auto; align-items: center; }
+    .contact-info { flex: 1; min-width: 300px; color: #ffffff; }
+    .contact-title { font-family: 'Impact', 'Arial Black', sans-serif; text-transform: uppercase; font-size: 3.5rem; line-height: 1; margin-bottom: 30px; color: #fff; }
+    .contact-title span { color: #ff0000; }
+    .contact-text { font-family: sans-serif; font-size: 1.1rem; line-height: 1.6; color: #ccc; margin-bottom: 40px; }
+    .contact-list { list-style: none; padding: 0; margin: 0 0 40px 0; }
+    .contact-item { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; font-size: 1.2rem; font-family: 'Impact', sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+    .contact-icon { color: #ff0000; font-size: 1.5rem; width: 30px; text-align: center; }
+    .whatsapp-btn { display: inline-flex; align-items: center; gap: 10px; background-color: #25D366; color: white; text-decoration: none; padding: 15px 30px; font-family: 'Impact', sans-serif; font-size: 1.3rem; text-transform: uppercase; border-radius: 50px; transition: transform 0.3s, box-shadow 0.3s; }
+    .whatsapp-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(37, 211, 102, 0.4); color: white; }
+    .map-wrapper { flex: 1; min-width: 300px; height: 500px; border: 2px solid #ff0000; filter: grayscale(100%); transition: filter 0.5s; position: relative; display: flex; align-items: center; justify-content: center; background: #111; padding: 0 !important; overflow: hidden; }
+    .map-wrapper:hover { filter: grayscale(0%); }
+    .map-wrapper iframe { width: 100%; height: 100%; border: 0; }
+
+    /* ANIMACIONES GLOBALES */
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+        40% {transform: translateX(-50%) translateY(-10px);}
+        60% {transform: translateX(-50%) translateY(-5px);}
+    }
+
+    /* BANNER DE COOKIES (NUEVO BLOQUEO TOTAL) */
+    .cookie-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.98); z-index: 99999; display: none; align-items: center; justify-content: center; }
+    .cookie-content { max-width: 700px; width: 90%; background: #000; border: 5px solid #ff0000; padding: 60px; text-align: center; box-shadow: 0 0 50px rgba(255,0,0,0.4); }
+    .cookie-content h3 { font-family: 'Impact', 'Arial Black', sans-serif; color: #ff0000; margin: 0 0 20px 0; font-size: 3.5rem; letter-spacing: 1px; text-transform: uppercase; }
+    .cookie-content p { font-family: sans-serif; font-size: 1.3rem; color: #fff; margin: 0 0 40px 0; line-height: 1.5; font-weight: bold; }
+    .btn-cookie { background: #ff0000; color: #fff; border: none; padding: 25px 50px; cursor: pointer; font-family: 'Impact', sans-serif; font-size: 2rem; text-transform: uppercase; transition: all 0.3s; width: 100%; }
+    .btn-cookie:hover { background: #fff; color: #000; }
+    .cookie-link { display: block; margin-top: 25px; color: #888; text-decoration: underline; font-family: sans-serif; font-size: 1.1rem; }
+    .cookie-link:hover { color: #fff; }
+
+    /* MEDIA QUERIES GLOBALES (MÓVIL) */
+    /* ==========================================
+       MEDIA QUERIES GLOBALES (AJUSTES MÓVIL)
+       ========================================== */
+    @media (max-width: 1024px) {
+        .rates-grid { grid-template-columns: repeat(2, 1fr); }
+        .schedule-grid { grid-template-columns: repeat(2, 1fr); } /* Mejor 2 columnas en tablet que 3 aplastadas */
+    }
+    
+    @media (max-width: 768px) {
+        /* FIX ANTI-DESBORDAMIENTO: Evita el scroll horizontal por textos largos */
+        h1, h2, h3, h4, h5, h6, p, span, a {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* FIX DE ESPACIOS: Reduce los paddings enormes de PC */
+        .wp-block-group { 
+            padding-top: 40px !important; 
+            padding-bottom: 40px !important; 
+            padding-left: 15px !important; 
+            padding-right: 15px !important; 
+        }
+        header.wp-block-group { padding: 15px !important; }
+
+        /* MENÚ HAMBURGUESA */
+        .hamburger { display: block; font-size: 2rem; color: white; cursor: pointer; z-index: 2000 !important; }
+        .menu-container { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh; 
+            background-color: rgba(0, 0, 0, 0.98); flex-direction: column; 
+            justify-content: center; align-items: center; gap: 30px; 
+            transform: translateY(-100%); transition: transform 0.3s ease-in-out; 
+            z-index: 1000; padding: 20px; box-sizing: border-box; 
+        }
+        #menu-toggle:checked ~ .menu-container { transform: translateY(0); }
+        .nav-item { font-size: 1.8rem !important; text-align: center; }
+        .dropdown { text-align: center; width: 100%; }
+        .dropdown-content { position: relative; width: 100%; top: 0; box-shadow: none; border: none; }
+        .dropdown.open .dropdown-content { display: flex; flex-direction: column; align-items: center; }
+
+        /* ACTIVIDADES (Cajas de video) */
+        .activities-container { display: block; height: auto; }
+        .activity-panel { 
+            width: 100%; height: auto; min-height: 300px; flex: none !important; 
+            padding: 30px 15px; border-bottom: 2px solid #000; border-right: none; 
+            box-sizing: border-box;
+        }
+        .activity-panel:hover { flex: none !important; }
+        .activity-title { font-size: 2.2rem; color: #ff0000; }
+        .activity-video-bg { filter: grayscale(0%) brightness(0.6); }
+        .activity-desc { 
+            opacity: 1 !important; transform: translateY(0) !important; 
+            margin-top: 10px; font-size: 1rem; background: rgba(0,0,0,0.7); 
+            padding: 15px; border-left: 3px solid #ff0000; 
+        }
+
+        /* SECCIONES PROMO Y ALQUILER */
+        .events-promo-section, .lve-rental-section { flex-direction: column; }
+        .events-promo-img, .lve-rental-media { height: 250px; min-height: 250px; width: 100%; }
+        .events-promo-content, .lve-rental-content { padding: 30px 15px; align-items: center; text-align: center; box-sizing: border-box; }
+        .events-promo-title, .lve-rental-title { font-size: 2.2rem; border-left: none; border-bottom: 3px solid #ff0000; padding-left: 0; padding-bottom: 10px; }
+        .events-promo-desc, .lve-rental-desc { max-width: 100%; font-size: 1rem; }
+        .events-btn, .lve-rental-cta { padding: 15px 20px; font-size: 1.2rem; width: 100%; box-sizing: border-box; }
+        .lve-rental-btn { width: 40px; height: 40px; font-size: 1.2rem; }
+
+        /* HERO / TEMPLO */
+        .templo-title { font-size: 2.5rem; }
+        .templo-subtitle { font-size: 0.9rem; line-height: 1.4; }
+
+        /* HORARIOS Y SERVICIOS */
+        .schedule-title, .services-title, .rates-title, .contact-title { font-size: 2.2rem; margin-bottom: 30px; text-align: center; }
+        .schedule-grid, .rates-grid { grid-template-columns: 1fr; gap: 20px; }
+        
+        .apps-container a { width: 100%; box-sizing: border-box; text-align: center; padding: 15px 10px; font-size: 1.1rem !important; margin-bottom: 10px; }
+        
+        .lve-slide { flex-direction: column; text-align: center; gap: 20px; padding: 0; }
+        .lve-slide-img { width: 100%; height: 220px; border-left: none; border-bottom: 5px solid #ff0000; }
+        .lve-slide-content { width: 100%; padding: 0 10px; box-sizing: border-box; }
+        .lve-service-name { font-size: 1.8rem; }
+        .lve-service-desc { font-size: 0.95rem; }
+        .lve-btn { width: 100%; box-sizing: border-box; text-align: center; }
+
+        /* CONTACTO Y MAPA */
+        .contact-container { flex-direction: column; gap: 30px; }
+        .contact-text { text-align: center; font-size: 1rem; }
+        .contact-list { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; }
+        .contact-item { flex-direction: column; gap: 5px; margin-bottom: 25px; font-size: 1.1rem; }
+        .whatsapp-btn { width: 100%; justify-content: center; box-sizing: border-box; font-size: 1.1rem; padding: 15px 10px; }
+        .map-wrapper { width: 100%; height: 350px; }
+
+        /* FOOTER */
+        .footer-cols { flex-direction: column !important; gap: 30px !important; }
+        .footer-col-left, .footer-col-center, .footer-col-right { width: 100% !important; text-align: center !important; }
+        .text-align-force { text-align: center !important; }
+        .sponsor-grid { width: 100%; max-width: 100%; margin: 0 auto; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+
+        /* COOKIES POPUP (Seguridad móvil) */
+        .cookie-content { padding: 30px 15px !important; width: 95% !important; box-sizing: border-box; }
+        .cookie-content h1, .cookie-content h3 { font-size: 2.2rem !important; }
+        .btn-cookie { padding: 15px !important; font-size: 1.2rem !important; width: 100% !important; box-sizing: border-box; }
+    }
+</style>
+
+<header class="wp-block-group alignfull has-black-background-color has-background" style="background-color:#000000;margin-top:0;margin-bottom:0;padding-top:50px;padding-right:40px;padding-bottom:30px;padding-left:40px">
+    <div style="display:flex; justify-content: space-between; align-items:center; width:100%;"> 
+        <a href="/" class="logo-link">
+            <img src="http://laviejaescuelagym.local/wp-content/uploads/2026/02/Logo.png" alt="La Vieja Escuela Gym" style="height: 50px; width: auto; margin-left: 15px;">
+        </a>
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger">☰</label>
+        <nav class="menu-container">
+            <a href="/" class="nav-item">La Vieja Escuela Gym</a>
+            <a href="/tienda" class="nav-item">Tienda LVE</a>
+            <a href="/reservas" class="nav-item">Reservas</a>
+            <a href="/eventos" class="nav-item">Eventos</a>
+        </nav>
+    </div>
+</header>
+
+<main class="wp-block-group" style="margin-top:0">
+    
+    <div style="position: relative; height: 100vh; width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; background-color: #000;">
+        <video autoplay muted loop playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: grayscale(100%) brightness(50%);">
+            <source src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/BOXEO-1.mp4" type="video/mp4">
+        </video>
+        <div style="position: relative; z-index: 1; text-align: center; padding: 0 20px;">
+            <h1 style="font-family: 'Impact', 'Arial Black', sans-serif !important; text-transform: uppercase !important; color: #ffffff !important; font-size: clamp(3rem, 10vw, 7rem); line-height: 1; margin: 0 0 20px 0; text-shadow: 0 0 20px rgba(0,0,0,0.8); font-style: italic;">
+                LA VIEJA ESCUELA GYM
+            </h1>
+            <p style="font-family: 'Impact', 'Arial Black', sans-serif !important; text-transform: uppercase !important; color: #ffffff !important; font-size: clamp(1rem, 4vw, 2rem); letter-spacing: 2px; margin: 0; text-shadow: 0 0 10px rgba(0,0,0,0.8);">
+                REVOLUCIONA LOS VALORES DEL DEPORTE
+            </p>
+        </div>
+        <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 2; animation: bounce 2s infinite;">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="white" style="opacity: 0.7;">
+                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+            </svg>
+        </div>
+    </div>
+
+    <div class="wp-block-group alignfull has-white-background-color has-background" style="background-color: #ffffff; padding-top: 80px; padding-bottom: 80px; padding-left: 20px; padding-right: 20px;">
+        <h2 class="has-text-align-center" style="color: #ff0000; font-family: 'Impact', 'Arial Black', sans-serif; text-transform: uppercase; font-size: 3.5rem; line-height: 1.1; margin-bottom: 40px;">
+            Comprometidos con el deporte
+        </h2>
+        <div style="max-width: 900px; margin: 0 auto; text-align: center; color: #000000; font-size: 1.1rem; line-height: 1.6; font-family: sans-serif;">
+            <p style="margin-bottom: 25px;">
+                1.200 m² que nacen con un claro objetivo, “revolucionar los valores del deporte”, combinando la innovación con la variedad. Boxeo, CrossBox, Xtreme Boxing entre otras, en un ambiente de energía positiva, ofreciéndote el mejor servicio y calidad de nuestras instalaciones, creando un lugar de culto a tu cuerpo, para mejorar tu calidad de vida y bienestar.
+            </p>
+            <p style="margin-bottom: 30px;">
+                Tenemos un compromiso contigo, darte el mejor servicio entre una gran variedad de actividades. Basados en valores como la honestidad, la transparencia, la perseverancia y la innovación.
+            </p>
+            <p style="font-size: 1.5rem; text-transform: uppercase; font-family: 'Impact', sans-serif; color: #000000; letter-spacing: 1px;">
+                ¿Empezamos el reto?
+            </p>
+        </div>
+    </div>
+
+    <div class="activities-container">
+        <div class="activity-panel">
+            <video class="activity-video-bg" autoplay muted loop playsinline>
+                <source src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/boxeo-subido-instagram.mp4" type="video/mp4">
+            </video>
+            <div class="activity-overlay"></div>
+            <div class="activity-content">
+                <h3 class="activity-title">BOXEO</h3>
+                <p class="activity-desc">De la mano de Manolo Jimenez y el Club Deportivo Old School Boxing aprenderemos las técnicas propias de boxeo, estaremos en forma y, ¿por que no? Podremos llegar a competir.</p>
+            </div>
+        </div>
+        <div class="activity-panel">
+            <video class="activity-video-bg" autoplay muted loop playsinline>
+                <source src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/CLASES-1.mp4" type="video/mp4">
+            </video>
+            <div class="activity-overlay"></div>
+            <div class="activity-content">
+                <h3 class="activity-title">CROSSBOX</h3>
+                <p class="activity-desc">Sistema de entrenamiento que te ayudará a conseguir estar preparado para la vida. Así de claro, si buscas mejorar tu Fuerza, Resistencia, Flexibilidad, Potencia, Equilibrio, Coordinación y mucho más, sin duda nuestras clases de Cross son para ti.</p>
+            </div>
+        </div>
+        <div class="activity-panel">
+            <video class="activity-video-bg" autoplay muted loop playsinline>
+                <source src="http://laviejaescuelagym.local/wp-content/uploads/2026/03/gym-2.mov" type="video/mp4">
+            </video>
+            <div class="activity-overlay"></div>
+            <div class="activity-content">
+                <h3 class="activity-title">TELAS</h3>
+                <p class="activity-desc">Modalidad que mezcla la práctica circense de ejercicios aéreos con la disciplina de la gimnasia acrobática todo ello suspendido en una tela. Mejoras la fuerza y la flexibilidad a través de los calentamientos, estiramientos y ejercicios en la propia tela.</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="events-promo-section">
+        <div class="events-promo-img">
+            <img src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/nave-scaled.jpg" alt="Eventos La Vieja Escuela">
+        </div>
+        <div class="events-promo-content">
+            <h2 class="events-promo-title">PRÓXIMOS<br><span style="color:#ff0000">COMBATES</span></h2>
+            <p class="events-promo-desc">No somos solo un gimnasio, somos una arena. Consulta nuestro calendario de veladas, seminarios técnicos y competiciones interclubes. Ven a apoyar a nuestros guerreros.</p>
+            <a href="/eventos" class="events-btn">VER CALENDARIO</a>
+        </div>
+    </section>
+
+    <section class="lve-rental-section">
+        <div class="lve-rental-media" aria-label="Slider alquiler instalaciones">
+            <div class="lve-rental-slider" data-autoplay="true" data-interval="4500">
+                <figure class="lve-rental-slide is-active">
+                    <img src="http://laviejaescuelagym.local/wp-content/uploads/2026/02/IMG-20260128-WA0030.jpg" alt="Instalaciones - Alquiler 1">
+                </figure>
+                <figure class="lve-rental-slide">
+                    <img src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/DJI_0907.jpg" alt="Instalaciones - Alquiler 2">
+                </figure>
+                <figure class="lve-rental-slide">
+                    <img src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/DJI_0903.jpg" alt="Instalaciones - Alquiler 3">
+                </figure>
+            </div>
+            <button class="lve-rental-btn prev" type="button" aria-label="Imagen anterior">‹</button>
+            <button class="lve-rental-btn next" type="button" aria-label="Imagen siguiente">›</button>
+            <div class="lve-rental-dots" aria-label="Paginación slider"></div>
+        </div>
+        <div class="lve-rental-content">
+            <h2 class="lve-rental-title">ALQUILER</h2>
+            <p class="lve-rental-desc">Alquilamos nuestras instalaciones para todo tipo de actividades y entrenamientos. Ring, zona funcional y espacios amplios para clubes, seminarios, sesiones privadas y eventos.</p>
+            <a href="/reservas" class="lve-rental-cta">SOLICITAR INFO</a>
+        </div>
+    </section>
+
+    <div class="wp-block-group alignfull" style="padding: 0; margin: 0; position: relative; overflow: hidden; height: 80vh; min-height: 600px; background-color: #000;">
+        <div class="templo-slider">
+            <img src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/DJI_0903.jpg" class="templo-bg-img" alt="Instalaciones 1">
+            <img src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/DJI_0902-CORTADA.jpg" class="templo-bg-img" alt="Instalaciones 2">
+            <img src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/20241126_132739-scaled.jpg" class="templo-bg-img" alt="Instalaciones 3">
+        </div>
+        <div class="templo-overlay"></div>
+        <div class="templo-content">
+            <h2 class="templo-title">NUESTRAS INSTALACIONES</h2>
+            <p class="templo-subtitle">1.200m² DE PURO HIERRO • RING DE BOXEO • ZONA FUNCIONAL • MAQUINARIA HAMMER STRENGTH</p>
+        </div>
+    </div>
+
+    <div class="wp-block-group alignfull has-white-background-color has-background" style="background-color: #ffffff; padding-top: 80px; padding-bottom: 80px; padding-left: 20px; padding-right: 20px;">
+        <h2 class="schedule-title">HORARIOS</h2>
+        <div class="schedule-grid">
+            <div class="day-col">
+                <div class="day-header">LUNES</div>
+                <div class="day-classes">
+                    <div class="class-item"><span class="class-time">09:00</span><span class="class-name">SALA FITNESS</span></div>
+                    <div class="class-item"><span class="class-time">09:45</span><span class="class-name">BOXEO (M)</span></div>
+                    <div class="class-item"><span class="class-time">10:00</span><span class="class-name">BOXING XTREME (M)</span></div>
+                    <div class="class-item"><span class="class-time">17:00</span><span class="class-name">SALA FITNESS</span></div>
+                    <div class="class-item"><span class="class-time">17:30</span><span class="class-name">BOXEO / KIDS</span></div>
+                    <div class="class-item"><span class="class-time">18:30</span><span class="class-name">BOXING XTREME</span></div>
+                    <div class="class-item"><span class="class-time">19:00</span><span class="class-name">BOXEO</span></div>
+                    <div class="class-item"><span class="class-time">19:30</span><span class="class-name">CROSSBOX</span></div>
+                    <div class="class-item"><span class="class-time">20:00</span><span class="class-name">FULL CONTACT</span></div>
+                    <div class="class-item"><span class="class-time">20:30</span><span class="class-name">BOXEO / B. XTREME</span></div>
+                </div>
+            </div>
+            <div class="day-col">
+                <div class="day-header">MARTES</div>
+                <div class="day-classes">
+                    <div class="class-item"><span class="class-time">09:00</span><span class="class-name">SALA FITNESS</span></div>
+                    <div class="class-item"><span class="class-time">09:45</span><span class="class-name">BOXEO (M)</span></div>
+                    <div class="class-item"><span class="class-time">10:00</span><span class="class-name">BOXING XTREME (M)</span></div>
+                    <div class="class-item"><span class="class-time">17:00</span><span class="class-name">SALA FITNESS</span></div>
+                    <div class="class-item"><span class="class-time">17:30</span><span class="class-name">BOXEO</span></div>
+                    <div class="class-item"><span class="class-time">18:30</span><span class="class-name">BOXING XTREME</span></div>
+                    <div class="class-item"><span class="class-time">19:30</span><span class="class-name">CROSSBOX</span></div>
+                    <div class="class-item"><span class="class-time">20:30</span><span class="class-name">BOXEO / B. XTREME</span></div>
+                </div>
+            </div>
+            <div class="day-col">
+                <div class="day-header">MIÉRCOLES</div>
+                <div class="day-classes">
+                    <div class="class-item"><span class="class-time">09:00</span><span class="class-name">SALA FITNESS</span></div>
+                    <div class="class-item"><span class="class-time">09:45</span><span class="class-name">BOXEO (M)</span></div>
+                    <div class="class-item"><span class="class-time">10:00</span><span class="class-name">BOXING XTREME (M)</span></div>
+                    <div class="class-item"><span class="class-time">17:00</span><span class="class-name">SALA FITNESS</span></div>
+                    <div class="class-item"><span class="class-time">17:30</span><span class="class-name">BOXEO / KIDS</span></div>
+                    <div class="class-item"><span class="class-time">18:30</span><span class="class-name">BOXING XTREME</span></div>
+                    <div class="class-item"><span class="class-time">19:00</span><span class="class-name">BOXEO</span></div>
+                    <div class="class-item"><span class="class-time">19:30</span><span class="class-name">CROSSBOX</span></div>
+                    <div class="class-item"><span class="class-time">20:00</span><span class="class-name">FULL CONTACT</span></div>
+                    <div class="class-item"><span class="class-time">20:30</span><span class="class-name">BOXEO / B. XTREME</span></div>
+                </div>
+            </div>
+            <div class="day-col">
+                <div class="day-header">JUEVES</div>
+                <div class="day-classes">
+                    <div class="class-item"><span class="class-time">09:00</span><span class="class-name">SALA FITNESS</span></div>
+                    <div class="class-item"><span class="class-time">09:45</span><span class="class-name">BOXEO (M)</span></div>
+                    <div class="class-item"><span class="class-time">10:00</span><span class="class-name">BOXING XTREME (M)</span></div>
+                    <div class="class-item"><span class="class-time">17:00</span><span class="class-name">SALA FITNESS</span></div>
+                    <div class="class-item"><span class="class-time">17:30</span><span class="class-name">BOXEO</span></div>
+                    <div class="class-item"><span class="class-time">18:30</span><span class="class-name">BOXING XTREME</span></div>
+                    <div class="class-item"><span class="class-time">19:30</span><span class="class-name">CROSSBOX</span></div>
+                    <div class="class-item"><span class="class-time">20:30</span><span class="class-name">BOXEO / B. XTREME</span></div>
+                </div>
+            </div>
+            <div class="day-col">
+                <div class="day-header">VIERNES</div>
+                <div class="day-classes">
+                    <div class="class-item"><span class="class-time">09:00</span><span class="class-name">SALA FITNESS</span></div>
+                    <div class="class-item"><span class="class-time">09:45</span><span class="class-name">BOXEO (M)</span></div>
+                    <div class="class-item"><span class="class-time">10:00</span><span class="class-name">BOXING XTREME (M)</span></div>
+                    <div class="class-item"><span class="class-time">17:00</span><span class="class-name">SALA FITNESS</span></div>
+                    <div class="class-item"><span class="class-time">17:30</span><span class="class-name">BOXEO / KIDS</span></div>
+                    <div class="class-item"><span class="class-time">18:30</span><span class="class-name">CROSSBOX</span></div>
+                    <div class="class-item"><span class="class-time">19:30</span><span class="class-name">BOXING XTREME</span></div>
+                    <div class="class-item"><span class="class-time">20:00</span><span class="class-name">FULL CONTACT</span></div>
+                    <div class="class-item"><span class="class-time">20:30</span><span class="class-name">CROSSBOX</span></div>
+                </div>
+            </div>
+            <div class="day-col">
+                <div class="day-header">SÁBADO</div>
+                <div class="day-classes">
+                    <div class="class-item"><span class="class-time">09:30</span><span class="class-name">SALA FITNESS</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="apps-container">
+            <p style="color: #000; font-size: 1.1rem; margin-bottom: 30px; width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important;">
+                <strong>⚠️ IMPORTANTE:</strong> Los horarios mostrados arriba son orientativos y pueden sufrir modificaciones puntuales o festivos. Para consultar la disponibilidad en tiempo real y reservar tu plaza, accede a nuestras aplicaciones oficiales:
+            </p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="http://oldschoolboxing.wodbuster.com/" target="_blank" style="background-color: #ff0000; color: #ffffff; text-decoration: none; padding: 15px 40px; font-family: 'Impact', sans-serif; text-transform: uppercase; font-size: 1.2rem; border-radius: 4px; transition: background 0.3s; display: inline-block;" onmouseover="this.style.backgroundColor='#cc0000'" onmouseout="this.style.backgroundColor='#ff0000'">
+                    Old School Boxing
+                </a>
+                <a href="https://laviejaescuela.wodbuster.com/" target="_blank" style="background-color: #000000; color: #ffffff; text-decoration: none; padding: 15px 40px; font-family: 'Impact', sans-serif; text-transform: uppercase; font-size: 1.2rem; border-radius: 4px; transition: background 0.3s; display: inline-block;" onmouseover="this.style.backgroundColor='#333333'" onmouseout="this.style.backgroundColor='#000000'">
+                    La Vieja Escuela Gym
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="wp-block-group alignfull has-black-background-color has-background" style="background-color: #000000; padding-top: 80px; padding-bottom: 80px; position: relative;">
+        <h2 class="services-title">NUESTROS <span>SERVICIOS</span></h2>
+        <div class="lve-slider-container">
+            <div class="lve-slider-track" id="sliderTrack">
+                <div class="lve-slide">
+                    <img src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/coaching-tablet-y-entrenador-personal-con-personas-en-el-gimnasio-para-entrenamiento-horario.webp" class="lve-slide-img" alt="Entrenador Personal">
+                    <div class="lve-slide-content">
+                        <h3 class="lve-service-name">ENTRENADOR PERSONAL</h3>
+                        <p class="lve-service-desc">¿Buscas resultados específicos? Nuestros entrenadores diseñarán un plan a medida para ti. Técnica, motivación y seguimiento constante para llevar tu físico al siguiente nivel. Tú pones la meta, nosotros el camino.</p>
+                        <a href="#contacto" class="lve-btn">MÁS INFORMACIÓN</a>
+                    </div>
+                </div>
+                <div class="lve-slide">
+                    <img src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/reto-lve-e1608717178934-510x382-1.jpg" class="lve-slide-img" alt="Reto 21 Días">
+                    <div class="lve-slide-content">
+                        <h3 class="lve-service-name">RETO 21 DÍAS</h3>
+                        <p class="lve-service-desc">Tres semanas para cambiar tu chip. Un programa intensivo de entrenamiento y nutrición diseñado para crear hábitos, quemar grasa y demostrarte de lo que eres capaz. ¿Aceptas el desafío?</p>
+                        <a href="#contacto" class="lve-btn">QUIERO EL RETO</a>
+                    </div>
+                </div>
+            </div>
+            <div class="lve-dots">
+                <div class="lve-dot active" onclick="goToSlide(0)"></div>
+                <div class="lve-dot" onclick="goToSlide(1)"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="wp-block-group alignfull has-white-background-color has-background" style="background-color: #ffffff; padding-top: 80px; padding-bottom: 80px; padding-left: 20px; padding-right: 20px;">
+        <h2 class="rates-title">TARIFAS Y ABONOS</h2>
+        <div class="rates-grid">
+            <div class="rate-card">
+                <div>
+                    <div class="rate-header">
+                        <h3>SOCIOS GYM</h3>
+                        <p>ACCESO GENERAL</p>
+                    </div>
+                    <div class="rate-body">
+                        <div class="rate-item">
+                            <span class="item-name">TODO INCLUIDO</span>
+                            <span class="item-desc">Acceso total a instalaciones y todas las actividades dirigidas de apertura a cierre. Sin límites.</span>
+                        </div>
+                        <div class="rate-item">
+                            <span class="item-name">TARIFA MATINAL</span>
+                            <span class="item-desc">Acceso a instalaciones y actividades en horario de mañana.</span>
+                            <span class="item-highlight">HORARIO: 09:00 a 14:00</span>
+                        </div>
+                        <div class="rate-item">
+                            <span class="item-name">TARIFA FAMILIAR</span>
+                            <span class="item-desc">Precios especiales reducidos para parejas y familias. Entrenad juntos.</span>
+                            <span class="item-highlight">DE APERTURA A CIERRE</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="rate-action">
+                    <a href="#contacto" class="rate-btn">¡APÚNTATE YA!</a>
+                </div>
+            </div>
+            <div class="rate-card">
+                <div>
+                    <div class="rate-header">
+                        <h3>FITNESS + PACKS</h3>
+                        <p>PERSONALIZA TU ENTRENO</p>
+                    </div>
+                    <div class="rate-body">
+                        <div class="rate-item">
+                            <span class="item-name">SALA FITNESS (SOLO HIERRO)</span>
+                            <span class="item-desc">Acceso libre a la zona de pesas y cardio. Ideal si vas por libre.</span>
+                            <span class="item-highlight">INCLUYE TABLA PERSONALIZADA</span>
+                        </div>
+                        <div class="rate-item">
+                            <span class="item-name">PACK 1 ACTIVIDAD</span>
+                            <span class="item-desc">Acceso Sala Fitness + 3 Clases/Semana de una actividad dirigida.</span>
+                        </div>
+                        <div class="rate-item">
+                            <span class="item-name">PACK 2 ACTIVIDADES</span>
+                            <span class="item-desc">Acceso Sala Fitness + 5 Clases/Semana combinando dos actividades.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="rate-action">
+                    <a href="#contacto" class="rate-btn">¡APÚNTATE YA!</a>
+                </div>
+            </div>
+            <div class="rate-card">
+                <div>
+                    <div class="rate-header">
+                        <h3>ESPECIALIDADES</h3>
+                        <p>TÉCNICAS Y KIDS</p>
+                    </div>
+                    <div class="rate-body">
+                        <div class="rate-item">
+                            <span class="item-name">BOXEO KIDS (8-14 AÑOS)</span>
+                            <span class="item-desc">Disciplina y deporte para los más jóvenes.</span>
+                            <span class="item-highlight">OPCIONES: 1, 2, 3, 4 O 5 DÍAS/SEMANA</span>
+                        </div>
+                        <div class="rate-item">
+                            <span class="item-name">AÉREOS Y POLE</span>
+                            <span class="item-desc">Telas Aéreas, Aro Aéreo y Pole Dance. Disponemos también de grupos infantiles.</span>
+                            <span class="item-highlight">CONSULTAR DISPONIBILIDAD DE PLAZAS</span>
+                        </div>
+                        <div class="rate-item">
+                            <span class="item-name">BONOS Y PASES SUELTOS</span>
+                            <span class="item-desc">¿Estás de paso? Consulta nuestros bonos por sesiones o accesos de un día.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="rate-action">
+                    <a href="#contacto" class="rate-btn">¡APÚNTATE YA!</a>
+                </div>
+            </div>
+        </div>
+        <div class="rates-footer">
+            <h4 style="font-family:'Impact', sans-serif; text-transform:uppercase; margin-top:0;">DESCUENTOS ESPECIALES</h4>
+            <p style="margin-bottom:0; color:#333;">
+                Aplicamos descuentos reducidos para <strong>ESTUDIANTES</strong>, <strong>PENSIONISTAS</strong> y personas en situación de <strong>DESEMPLEO</strong>. 
+                <br>Consúltanos en recepción para más detalles.
+            </p>
+        </div>
+    </div>
+
+    <div id="contacto" class="wp-block-group alignfull has-black-background-color has-background" style="background-color: #000000; padding-top: 80px; padding-bottom: 80px; position: relative;">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2 class="contact-title">¿DÓNDE <span>ESTAMOS?</span></h2>
+                <p class="contact-text">Ven a conocer nuestras instalaciones sin compromiso. Estamos en Lavadores (Vigo), listos para recibirte. No hay excusas, solo resultados.</p>
+                <ul class="contact-list">
+                    <li class="contact-item"><span class="contact-icon">📍</span><span>CAMIÑO GANDARIÑA, 19<br>36214 LAVADORES, VIGO</span></li>
+                    <li class="contact-item"><span class="contact-icon">📞</span><span>986 472 411 / 619 434 265</span></li>
+                    <li class="contact-item"><span class="contact-icon">✉️</span><span style="text-transform: lowercase;">info@laviejaescuelagym.com</span></li>
+                </ul>
+                <a href="https://wa.me/34619434265" target="_blank" class="whatsapp-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-8.683-2.031-.967-.272-.297-.471-.421-.669-.421-.198 0-.371.024-.57.024-.2 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    MÁNDANOS UN WHATSAPP
+                </a>
+            </div>
+            
+            <div class="map-wrapper" id="map-container">
+                <div id="map-placeholder" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000; text-align: center; padding: 20px;">
+                    <h2 style="font-family: 'Impact', sans-serif; color: #ff0000; font-size: 2.5rem; margin-bottom: 15px;">MAPA BLOQUEADO</h2>
+                    <button onclick="acceptCookies()" style="padding: 25px 45px; background: #ff0000; color: #fff; border: none; font-family: 'Impact', sans-serif; font-size: 1.8rem; cursor: pointer; text-transform: uppercase;">
+                        ACEPTAR Y VER MAPA
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<footer class="wp-block-group alignfull has-white-color has-black-background-color has-text-color has-background" style="background-color:#000000;color:#ffffff;padding-top:30px;padding-right:40px;padding-bottom:40px;padding-left:40px; border-top: 3px solid #ff0000;">
+    <div class="footer-cols" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; width: 100%;">
+        <div class="footer-col-left" style="width: 30%; display: flex; flex-direction: column; align-items: center;">
+            <h4>SOBRE NOSOTROS</h4>
+            <p class="footer-text" style="text-align: center; font-size: 0.9rem; line-height: 1.4; color: #ccc; width: 80%; margin: 0 auto;">
+                La Vieja Escuela es un centro deportivo y tienda online especializado en deportes de contacto, y más concretamente en Boxeo. Para cualquier duda ponte en contacto con nosotros, estaremos encantados de aclarártela.
+            </p>
+        </div>
+        <div class="footer-col-center" style="width: 30%; display: flex; flex-direction: column; align-items: center;">
+            <div style="margin-bottom: 25px; width: 100%; text-align: center;">
+                <h4>POLÍTICAS</h4>
+                <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">
+                    <li style="margin-bottom: 5px;"><a href="/legal/aviso-legal.html" style="color:#ccc; text-decoration:none;">Aviso Legal</a></li>
+                    <li style="margin-bottom: 5px;"><a href="/legal/privacidad.html" style="color:#ccc; text-decoration:none;">Política de Privacidad</a></li>
+                    <li style="margin-bottom: 5px;"><a href="/legal/cookies.html" style="color:#ccc; text-decoration:none;">Cookies</a></li>
+                    <li style="margin-bottom: 5px;"><a href="/legal/condiciones.html" style="color:#ccc; text-decoration:none;">Términos y Condiciones</a></li>
+                </ul>
+            </div>
+            <div style="text-align: center; margin-bottom: 25px;">
+                <p style="font-size: 0.8rem; color: #777; margin-bottom: 10px; text-transform:uppercase; letter-spacing:1px;">Métodos de Pago</p>
+                <div style="display: flex; gap: 15px; justify-content: center; align-items: center;">
+                    <img src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/verified-by-visa-logo-png-0.webp" alt="Visa" style="height: 40px; width: auto; object-fit: contain;">
+                    <img src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/visa-card-electron-logo-png-27.webp" alt="Mastercard" style="height: 70px; width: auto; object-fit: contain;">
+                    <img src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/mastercard_PNG16.webp" alt="Mastercard" style="height: 40px; width: auto; object-fit: contain;">
+                    <img src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/Maestro-Logo-1992-500x281-1.webp" alt="Paypal" style="height: 40px; width: auto; object-fit: contain;">
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <p style="font-size: 0.8rem; color: #777; margin-bottom: 10px; text-transform:uppercase; letter-spacing:1px;">Síguenos</p>
+                <div style="display: flex; gap: 20px; justify-content: center;">
+                    <a href="https://www.instagram.com/la_vieja_escuela_gym?igsh=MWI5YmUyMDBmc243MA==" style="color:white; display:inline-block; transition: color 0.3s;" onmouseover="this.style.color='red'" onmouseout="this.style.color='white'">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.36-.2 6.78-2.618 6.98-6.98.058-1.281.072-1.689.072-4.948 0-3.259-.014-3.667-.072-4.948-.2-4.36-2.618-6.78-6.98-6.98-1.281-.058-1.689-.072-4.948-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/laviejaescuelagym" style="color:white; display:inline-block; transition: color 0.3s;" onmouseover="this.style.color='red'" onmouseout="this.style.color='white'">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="sponsor-grid">
+            <div class="sponsor-box"><img src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/5627b8c0cc-foto-logo-def.png" alt="Sponsor 1"></div>
+            <div class="sponsor-box"><img src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/xunta-de-galicia-logo-png_seeklogo-477448-e1768695820868.webp" alt="Sponsor 2"></div>
+            <div class="sponsor-box"><img src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/logo-vector-deporte-galego.webp" alt="Sponsor 3"></div>
+            <div class="sponsor-box"><img src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/igape.png.webp" alt="Sponsor 4"></div>
+            <div class="sponsor-box"><img src="http://laviejaescuelagym.local/wp-content/uploads/2026/01/75336418_2664933280195505_3653574648295063552_o.webp" alt="Sponsor 5"></div>
+        </div>
+    </div>
+    <div class="wp-block-group" style="margin-top:30px; display:flex; flex-direction:column; align-items:center;">
+        <p class="has-text-align-center has-small-font-size" style="color:#555; margin:0; font-size:0.8rem;">
+            © 2026 LA VIEJA ESCUELA GYM - Todos los derechos reservados. | Diseñado por A.Firvida
+        </p>
+    </div>
+</footer>
+
+<div id="cookie-overlay" class="cookie-overlay">
+    <div class="cookie-content">
+        <h3>ATENCIÓN</h3>
+        <p>Para ver nuestra ubicación y navegar por la web, debes aceptar las cookies.</p>
+        <button class="btn-cookie" onclick="acceptCookies()">SÍ, ACEPTO LAS COOKIES</button>
+        <a href="/legal/cookies.html" class="cookie-link">Leer política de cookies</a>
+    </div>
+</div>
+
+<script>
+    // 1. INYECTOR DE FAVICON
+    (function() {
+        var url = "http://laviejaescuelagym.local/wp-content/uploads/2026/02/Logo.png?v=force";
+        var link = document.createElement('link'); link.rel = 'icon'; link.type = 'image/png'; link.href = url;
+        document.head.appendChild(link);
+        var apple = document.createElement('link'); apple.rel = 'apple-touch-icon'; apple.href = url;
+        document.head.appendChild(apple);
+        var meta = document.createElement('meta'); meta.name = 'msapplication-TileImage'; meta.content = url;
+        document.head.appendChild(meta);
+    })();
+
+    // 2. SLIDER SECCIÓN ALQUILER
+    (function(){
+        const sliders = document.querySelectorAll('.lve-rental-slider');
+        sliders.forEach((slider) => {
+            if (slider.dataset.lveInit === "1") return;
+            slider.dataset.lveInit = "1";
+
+            const root = slider.closest('.lve-rental-media');
+            const slides = Array.from(slider.querySelectorAll('.lve-rental-slide'));
+            if (!slides.length) return;
+
+            const prevBtn = root.querySelector('.lve-rental-btn.prev');
+            const nextBtn = root.querySelector('.lve-rental-btn.next');
+            const dotsWrap = root.querySelector('.lve-rental-dots');
+
+            let index = Math.max(0, slides.findIndex(s => s.classList.contains('is-active')));
+            if (index === -1) index = 0;
+
+            dotsWrap.innerHTML = '';
+            const dots = slides.map((_, i) => {
+                const d = document.createElement('button'); d.type = 'button';
+                d.className = 'lve-rental-dot' + (i === index ? ' is-active' : '');
+                d.setAttribute('aria-label', 'Ir a la imagen ' + (i + 1));
+                d.addEventListener('click', () => goTo(i, true));
+                dotsWrap.appendChild(d); return d;
+            });
+
+            function render(){
+                slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
+                dots.forEach((d, i) => d.classList.toggle('is-active', i === index));
+            }
+
+            function goTo(i, userAction){
+                index = (i + slides.length) % slides.length;
+                render(); if (userAction) restartAutoplay();
+            }
+
+            function next(userAction){ goTo(index + 1, userAction); }
+            function prev(userAction){ goTo(index - 1, userAction); }
+
+            nextBtn && nextBtn.addEventListener('click', () => next(true));
+            prevBtn && prevBtn.addEventListener('click', () => prev(true));
+
+            let startX = null;
+            root.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, {passive:true});
+            root.addEventListener('touchend', (e) => {
+                if (startX === null) return;
+                const endX = e.changedTouches[0].clientX;
+                const dx = endX - startX; startX = null;
+                if (Math.abs(dx) > 40) (dx < 0 ? next(true) : prev(true));
+            }, {passive:true});
+
+            const autoplay = (slider.dataset.autoplay || "true") === "true";
+            const interval = parseInt(slider.dataset.interval || "4500", 10);
+            let timer = null;
+
+            function startAutoplay(){ if (!autoplay || slides.length <= 1) return; timer = setInterval(() => next(false), Math.max(2000, interval)); }
+            function stopAutoplay(){ if (timer) clearInterval(timer); timer = null; }
+            function restartAutoplay(){ stopAutoplay(); startAutoplay(); }
+
+            root.addEventListener('mouseenter', stopAutoplay); root.addEventListener('mouseleave', startAutoplay);
+            root.addEventListener('focusin', stopAutoplay); root.addEventListener('focusout', startAutoplay);
+
+            render(); startAutoplay();
+        });
+    })();
+
+    // 3. SLIDER SECCIÓN SERVICIOS
+    let currentSlide = 0;
+    const track = document.getElementById('sliderTrack');
+    const dotsServices = document.querySelectorAll('.lve-dot');
+    if(track && dotsServices.length > 0) {
+        const totalSlides = dotsServices.length;
+        let slideInterval;
+
+        function updateSlider() {
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dotsServices.forEach(dot => dot.classList.remove('active'));
+            dotsServices[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() { currentSlide = (currentSlide + 1) % totalSlides; updateSlider(); }
+        function goToSlide(index) { currentSlide = index; updateSlider(); resetTimer(); }
+        function startTimer() { slideInterval = setInterval(nextSlide, 5000); }
+        function resetTimer() { clearInterval(slideInterval); startTimer(); }
+        
+        startTimer();
+    }
+
+    // 4. CONTROL DE COOKIES Y CARGA DEL MAPA
+    const MAP_SOURCE = "https://maps.google.com/maps?q=Cami%C3%B1o%20Gandari%C3%B1a%2C%2019%2C%20Vigo&t=&z=15&ie=UTF8&iwloc=&output=embed";
+    const overlay = document.getElementById('cookie-overlay');
+
+    function loadMap() {
+        const container = document.getElementById('map-container');
+        const placeholder = document.getElementById('map-placeholder');
+        
+        if (container && placeholder) {
+            const iframe = document.createElement('iframe');
+            iframe.src = MAP_SOURCE;
+            iframe.style.width = "100%";
+            iframe.style.height = "100%";
+            iframe.style.border = "0";
+            iframe.allowFullscreen = "";
+            iframe.loading = "lazy";
+            
+            placeholder.style.display = 'none';
+            container.appendChild(iframe);
+            container.style.filter = "grayscale(0%)";
+        }
+    }
+
+    function acceptCookies() {
+        localStorage.setItem('la-vieja-escuela-cookies', 'true');
+        overlay.style.display = 'none';
+        loadMap();
+    }
+
+    if (localStorage.getItem('la-vieja-escuela-cookies') === 'true') {
+        loadMap();
+    } else {
+        overlay.style.display = 'flex';
+    }
+</script>
